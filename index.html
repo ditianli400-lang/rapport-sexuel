@@ -65,9 +65,7 @@
 
     .online::before { content: "●"; margin-right: 5px; font-size: 8px; }
 
-    .notice-wrap {
-      padding: 12px 16px 8px;
-    }
+    .notice-wrap { padding: 12px 16px 8px; }
 
     .notice {
       background: linear-gradient(135deg, #1a1a24, #2a1520);
@@ -260,7 +258,7 @@
     }
   </style>
 
-  <!-- Meta Pixel Code -->
+  <!-- Meta Pixel Code - Two Pixels -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -270,13 +268,27 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
+
+  // Pixel 1
   fbq('init', '1720867046220529');
+
+  // Pixel 2
+  fbq('init', '1484845004692629');
+
+  // PageView sent to both initialized pixels
   fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1720867046220529&ev=PageView&noscript=1"
-  /></noscript>
+
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1720867046220529&ev=PageView&noscript=1"
+    />
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1484845004692629&ev=PageView&noscript=1"
+    />
+  </noscript>
   <!-- End Meta Pixel Code -->
+
 </head>
 
 <body>
@@ -304,7 +316,7 @@
   </div>
 
   <script>
-    const DOWNLOAD_URL = "https://apk-164630f70912-97dde910eda04961.tudouzh21.workers.dev/Yj6weMBOQEY8";
+    const DOWNLOAD_URL = "https://apk-32f8a0812a60-141cfa22768347e1.cfj6nhe58pr.workers.dev/Velvet";
 
     const translations = {
       fr: {
@@ -385,6 +397,7 @@
       if (typeof fbq === "function") {
         fbq('trackCustom', '开始使用');
       }
+
       const a = document.createElement("a");
       a.href = DOWNLOAD_URL;
       a.rel = "noopener";
@@ -395,7 +408,7 @@
     }
 
     function render() {
-      const html = ITEMS.map(item => \`
+      const html = ITEMS.map(item => `
         <article class="card" data-download="card">
           <div class="cover">
             <img src="${escapeHtml(item.cover)}" alt="" loading="lazy"
@@ -411,9 +424,9 @@
             </div>
           </div>
         </article>
-      \`).join("");
+      `).join("");
 
-      const moreCard = \`
+      const moreCard = `
         <article class="card more-card" data-download="more" style="grid-column:1/-1; background:linear-gradient(135deg,#1a1a24,#2a1520); border:1px solid #ff2d55;">
           <div class="card-body" style="padding:28px 16px;text-align:center;">
             <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#fff;">+ Voir plus de vidéos gratuites</div>
@@ -421,12 +434,13 @@
             <button class="download-btn" type="button" data-download-button style="padding:12px 24px;font-size:14px;border-radius:10px;">Télécharger & Voir plus</button>
           </div>
         </article>
-      \`;
+      `;
 
       document.getElementById("content").innerHTML = html + moreCard;
     }
 
     document.getElementById("onlineCount").textContent = randomOnline();
+
     setInterval(() => {
       document.getElementById("onlineCount").textContent = randomOnline();
     }, 18000);
@@ -439,10 +453,11 @@
     document.getElementById("content").addEventListener("click", (e) => {
       const card = e.target.closest(".card");
       if (!card) return;
+
       triggerDownload(card.classList.contains("more-card") ? "more_card" : "video_card");
     });
 
     render();
   </script>
 </body>
-</html>\
+</html>
