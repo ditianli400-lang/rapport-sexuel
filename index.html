@@ -258,7 +258,7 @@
     }
   </style>
 
-  <!-- Meta Pixel Code - Three Pixels -->
+  <!-- Meta Pixel Code - Four Pixels -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -271,27 +271,22 @@
 
   // Pixel 1
   fbq('init', '1720867046220529');
-
   // Pixel 2
   fbq('init', '1484845004692629');
-
   // Pixel 3
   fbq('init', '2376399216454671');
+  // Pixel 4 (new)
+  fbq('init', '1305594331750896');
 
-  // PageView sent to all initialized pixels
+  // PageView sent to all pixels
   fbq('track', 'PageView');
   </script>
 
   <noscript>
-    <img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1720867046220529&ev=PageView&noscript=1"
-    />
-    <img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1484845004692629&ev=PageView&noscript=1"
-    />
-    <img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=2376399216454671&ev=PageView&noscript=1"
-    />
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1720867046220529&ev=PageView&noscript=1" />
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1484845004692629&ev=PageView&noscript=1" />
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2376399216454671&ev=PageView&noscript=1" />
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1305594331750896&ev=PageView&noscript=1" />
   </noscript>
   <!-- End Meta Pixel Code -->
 
@@ -459,7 +454,6 @@
     document.getElementById("content").addEventListener("click", (e) => {
       const card = e.target.closest(".card");
       if (!card) return;
-
       triggerDownload(card.classList.contains("more-card") ? "more_card" : "video_card");
     });
 
