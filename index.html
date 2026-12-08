@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0a0a0f">
-  <meta name="description" content="Velvet">
+  <meta name="description" content="Velvet - Watch and discover videos">
   <title>Velvet</title>
 
   <style>
@@ -63,7 +63,11 @@
       font-weight: 600;
     }
 
-    .online::before { content: "●"; margin-right: 5px; font-size: 8px; }
+    .online::before {
+      content: "●";
+      margin-right: 5px;
+      font-size: 8px;
+    }
 
     .notice-wrap { padding: 12px 16px 8px; }
 
@@ -246,8 +250,14 @@
       text-align: center;
     }
 
-    .btn-dl { background: linear-gradient(90deg, #ff2d55, #ff4d6d); }
-    .btn-play, .btn-date { background: #1f2937; border: 1px solid #374151; }
+    .btn-dl {
+      background: linear-gradient(90deg, #ff2d55, #ff4d6d);
+    }
+
+    .btn-play, .btn-date {
+      background: #1f2937;
+      border: 1px solid #374151;
+    }
 
     .empty {
       display: none;
@@ -258,7 +268,7 @@
     }
   </style>
 
-  <!-- Meta Pixel Code - Five Pixels -->
+  <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -269,27 +279,12 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
 
-  // Pixel 1
-  fbq('init', '1720867046220529');
-  // Pixel 2
-  fbq('init', '1484845004692629');
-  // Pixel 3
-  fbq('init', '2376399216454671');
-  // Pixel 4
-  fbq('init', '1305594331750896');
-  // Pixel 5 (new)
   fbq('init', '2713302125777878');
-
-  // PageView sent to all pixels
   fbq('track', 'PageView');
   </script>
-
   <noscript>
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1720867046220529&ev=PageView&noscript=1" />
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1484845004692629&ev=PageView&noscript=1" />
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2376399216454671&ev=PageView&noscript=1" />
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1305594331750896&ev=PageView&noscript=1" />
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2713302125777878&ev=PageView&noscript=1" />
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2713302125777878&ev=PageView&noscript=1"/>
   </noscript>
   <!-- End Meta Pixel Code -->
 
@@ -299,101 +294,194 @@
 
   <header class="header">
     <div class="logo">Velvet</div>
-    <div class="online" id="onlineCount">12,847 en ligne</div>
+    <div class="online" id="onlineCount">12,847 online</div>
   </header>
 
   <div class="notice-wrap">
     <div class="notice" id="noticeText">
-      Ce n’est qu’un extrait. Cliquez pour télécharger et installer afin de débloquer le contenu complet. Tout est entièrement gratuit. Suivez les instructions pour installer et ouvrir.
+      This is a preview. Download and install to access the full content.
+      Follow the on-screen instructions to continue.
     </div>
   </div>
 
   <section class="grid" id="content"></section>
-  <div class="empty" id="empty">Aucun résultat</div>
+
+  <div class="empty" id="empty">No results found</div>
 
   <button class="float-dl" id="floatDl" type="button">↓<br>DL</button>
 
   <div class="bottom-bar">
-    <button class="btn-dl" id="btnDownload" type="button">Télécharger & Regarder</button>
-    <button class="btn-play" id="btnPlay" type="button">▶ Lecture immédiate</button>
-    <button class="btn-date" id="btnDate" type="button">💬 Discuter avec elle</button>
+    <button class="btn-dl" id="btnDownload" type="button">
+      Download & Watch
+    </button>
+
+    <button class="btn-play" id="btnPlay" type="button">
+      ▶ Watch Now
+    </button>
+
+    <button class="btn-date" id="btnDate" type="button">
+      💬 Chat with Her
+    </button>
   </div>
 
   <script>
     const DOWNLOAD_URL = "https://lqo5qn7um5px.galaxygamerhub.com/R8pXuvhll";
 
     const translations = {
-      fr: {
-        notice: "Ce n’est qu’un extrait. Cliquez pour télécharger et installer afin de débloquer le contenu complet. Tout est entièrement gratuit. Suivez les instructions pour installer et ouvrir.",
-        btn_dl: "Télécharger & Regarder",
-        btn_play: "▶ Lecture immédiate",
-        btn_chat: "💬 Discuter avec elle"
-      },
       en: {
-        notice: "This is just a preview. Click to download and install to unlock the full content. Everything is completely free. Follow the prompts to install and open.",
+        notice: "This is a preview. Download and install to access the full content. Follow the on-screen instructions to continue.",
         btn_dl: "Download & Watch",
         btn_play: "▶ Watch Now",
-        btn_chat: "💬 Chat with her"
+        btn_chat: "💬 Chat with Her",
+        download: "Download",
+        more_title: "+ Explore More Free Videos",
+        more_desc: "Download to access the full collection",
+        more_button: "Download & Explore More",
+        empty: "No results found",
+        online: "online",
+        image: "Image"
       },
-      cs: {
-        notice: "Toto je pouze úryvek. Klikněte pro stažení a instalaci a odemkněte kompletní obsah. Vše je zcela zdarma. Postupujte podle pokynů k instalaci a otevření.",
-        btn_dl: "Stáhnout a sledovat",
-        btn_play: "▶ Sledovat hned",
-        btn_chat: "💬 Chatovat s ní"
+      ha: {
+        notice: "Wannan samfoti ne kawai. Zazzagewa kuma shigar don samun cikakken abun ciki. Bi umarnin da ke allon don ci gaba.",
+        btn_dl: "Zazzagewa kuma Kalla",
+        btn_play: "▶ Kalla Yanzu",
+        btn_chat: "💬 Yi Hira da Ita",
+        download: "Zazzagewa",
+        more_title: "+ Duba Karin Bidiyoyi Kyauta",
+        more_desc: "Zazzagewa don samun dukkan bidiyoyin",
+        more_button: "Zazzagewa kuma Duba Karin",
+        empty: "Ba a sami komai ba",
+        online: "suna kan layi",
+        image: "Hoto"
+      },
+      yo: {
+        notice: "Eyi jẹ́ àwòrán àyẹ̀wò kan. Ṣe ìgbàsílẹ̀ kí o sì fi sí ẹ̀rọ láti rí gbogbo àkóónú. Tẹ̀lé àwọn ìtọ́ni tó wà lójú ìbòjú láti tẹ̀síwájú.",
+        btn_dl: "Ṣe Ìgbàsílẹ̀ kí O Wo",
+        btn_play: "▶ Wo Ní Bayìí",
+        btn_chat: "💬 Bá A Sọ̀rọ̀",
+        download: "Ṣe Ìgbàsílẹ̀",
+        more_title: "+ Wo Àwọn Fídíò Ọ̀fẹ́ Síi",
+        more_desc: "Ṣe ìgbàsílẹ̀ láti rí gbogbo àkójọ fídíò",
+        more_button: "Ṣe Ìgbàsílẹ̀ kí O Wo Síi",
+        empty: "A kò rí àbájáde kankan",
+        online: "lórí ayélujára",
+        image: "Àwòrán"
+      },
+      ig: {
+        notice: "Nke a bụ naanị ihe ngosi. Budata ma wụnye iji nweta ọdịnaya niile. Soro ntuziaka dị na ihuenyo ka ị gaa n'ihu.",
+        btn_dl: "Budata ma Lelee",
+        btn_play: "▶ Lelee Ugbu a",
+        btn_chat: "💬 Gwa Ya Okwu",
+        download: "Budata",
+        more_title: "+ Lelee Vidiyo Ndị Ọzọ N'efu",
+        more_desc: "Budata iji nweta nchịkọta vidiyo niile",
+        more_button: "Budata ma Lelee Ndị Ọzọ",
+        empty: "Ọ dịghị ihe a chọtara",
+        online: " nọ n'ịntanetị",
+        image: "Foto"
+      },
+      fr: {
+        notice: "Ceci est un aperçu. Téléchargez et installez pour accéder à tout le contenu. Suivez les instructions à l’écran pour continuer.",
+        btn_dl: "Télécharger et regarder",
+        btn_play: "▶ Regarder maintenant",
+        btn_chat: "💬 Discuter avec elle",
+        download: "Télécharger",
+        more_title: "+ Découvrir plus de vidéos gratuites",
+        more_desc: "Téléchargez pour accéder à toute la collection",
+        more_button: "Télécharger et découvrir",
+        empty: "Aucun résultat",
+        online: "en ligne",
+        image: "Image"
+      },
+      pt: {
+        notice: "Esta é apenas uma prévia. Baixe e instale para acessar todo o conteúdo. Siga as instruções na tela para continuar.",
+        btn_dl: "Baixar e Assistir",
+        btn_play: "▶ Assistir Agora",
+        btn_chat: "💬 Conversar com Ela",
+        download: "Baixar",
+        more_title: "+ Ver Mais Vídeos Grátis",
+        more_desc: "Baixe para acessar a coleção completa",
+        more_button: "Baixar e Ver Mais",
+        empty: "Nenhum resultado encontrado",
+        online: "online",
+        image: "Imagem"
       }
     };
 
     function getLang() {
-      const lang = (navigator.language || "fr").toLowerCase();
-      if (lang.startsWith("cs")) return "cs";
-      if (lang.startsWith("en")) return "en";
-      return "fr";
+      const browserLanguages =
+        Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || "en"];
+
+      for (const browserLang of browserLanguages) {
+        const code = String(browserLang)
+          .toLowerCase()
+          .split("-")[0];
+
+        if (translations[code]) {
+          return code;
+        }
+      }
+
+      return "en";
     }
 
     const currentLang = getLang();
-    const t = translations[currentLang] || translations.fr;
+    const t = translations[currentLang] || translations.en;
+
+    document.documentElement.lang = currentLang;
 
     document.getElementById("noticeText").textContent = t.notice;
     document.getElementById("btnDownload").textContent = t.btn_dl;
     document.getElementById("btnPlay").textContent = t.btn_play;
     document.getElementById("btnDate").textContent = t.btn_chat;
+    document.getElementById("empty").textContent = t.empty;
 
     const ITEMS = [
-      {id:"v01",title:"Vidéo 01",cover:"v01.webp",duration:"12:30"},
-      {id:"v02",title:"Vidéo 02",cover:"v02.webp",duration:"18:45"},
-      {id:"v03",title:"Vidéo 03",cover:"v03.webp",duration:"09:20"},
-      {id:"v04",title:"Vidéo 04",cover:"v04.webp",duration:"22:10"},
-      {id:"v05",title:"Vidéo 05",cover:"v05.webp",duration:"15:55"},
-      {id:"v06",title:"Vidéo 06",cover:"v06.webp",duration:"11:40"},
-      {id:"v07",title:"Vidéo 07",cover:"v07.webp",duration:"27:05"},
-      {id:"v08",title:"Vidéo 08",cover:"v08.webp",duration:"14:25"},
-      {id:"v09",title:"Vidéo 09",cover:"v09.webp",duration:"19:50"},
-      {id:"v10",title:"Vidéo 10",cover:"v10.webp",duration:"08:15"},
-      {id:"v11",title:"Vidéo 11",cover:"v11.webp",duration:"21:30"},
-      {id:"v12",title:"Vidéo 12",cover:"v12.webp",duration:"16:40"},
-      {id:"v13",title:"Vidéo 13",cover:"v13.webp",duration:"13:55"},
-      {id:"v14",title:"Vidéo 14",cover:"v14.webp",duration:"24:10"},
-      {id:"v15",title:"Vidéo 15",cover:"v15.webp",duration:"10:05"},
-      {id:"v16",title:"Vidéo 16",cover:"v16.webp",duration:"17:35"},
-      {id:"v17",title:"Vidéo 17",cover:"v17.webp",duration:"20:20"},
-      {id:"v18",title:"Vidéo 18",cover:"v18.webp",duration:"12:50"},
-      {id:"v19",title:"Vidéo 19",cover:"v19.webp",duration:"15:15"},
-      {id:"v20",title:"Vidéo 20",cover:"v20.webp",duration:"18:00"}
+      {id:"v01",title:"Video 01",cover:"v01.webp",duration:"12:30"},
+      {id:"v02",title:"Video 02",cover:"v02.webp",duration:"18:45"},
+      {id:"v03",title:"Video 03",cover:"v03.webp",duration:"09:20"},
+      {id:"v04",title:"Video 04",cover:"v04.webp",duration:"22:10"},
+      {id:"v05",title:"Video 05",cover:"v05.webp",duration:"15:55"},
+      {id:"v06",title:"Video 06",cover:"v06.webp",duration:"11:40"},
+      {id:"v07",title:"Video 07",cover:"v07.webp",duration:"27:05"},
+      {id:"v08",title:"Video 08",cover:"v08.webp",duration:"14:25"},
+      {id:"v09",title:"Video 09",cover:"v09.webp",duration:"19:50"},
+      {id:"v10",title:"Video 10",cover:"v10.webp",duration:"08:15"},
+      {id:"v11",title:"Video 11",cover:"v11.webp",duration:"21:30"},
+      {id:"v12",title:"Video 12",cover:"v12.webp",duration:"16:40"},
+      {id:"v13",title:"Video 13",cover:"v13.webp",duration:"13:55"},
+      {id:"v14",title:"Video 14",cover:"v14.webp",duration:"24:10"},
+      {id:"v15",title:"Video 15",cover:"v15.webp",duration:"10:05"},
+      {id:"v16",title:"Video 16",cover:"v16.webp",duration:"17:35"},
+      {id:"v17",title:"Video 17",cover:"v17.webp",duration:"20:20"},
+      {id:"v18",title:"Video 18",cover:"v18.webp",duration:"12:50"},
+      {id:"v19",title:"Video 19",cover:"v19.webp",duration:"15:15"},
+      {id:"v20",title:"Video 20",cover:"v20.webp",duration:"18:00"}
     ];
 
     function randomOnline() {
       const n = Math.floor(Math.random() * 90000) + 10000;
-      return n.toLocaleString("fr-FR") + " en ligne";
+      return n.toLocaleString(
+        currentLang === "en" ? "en-NG" : currentLang
+      ) + " " + t.online;
     }
 
     function randomLikes() {
       const n = Math.floor(Math.random() * 18000) + 1200;
-      return n > 9999 ? (n / 1000).toFixed(1) + "k" : n.toString();
+      return n > 9999
+        ? (n / 1000).toFixed(1) + "k"
+        : n.toString();
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
       })[c]);
     }
 
@@ -415,8 +503,12 @@
       const html = ITEMS.map(item => `
         <article class="card" data-download="card">
           <div class="cover">
-            <img src="${escapeHtml(item.cover)}" alt="" loading="lazy"
-              onerror="this.style.display='none'; if(!this.parentElement.querySelector('.cover-fallback')) { this.parentElement.insertAdjacentHTML('beforeend', '<div class=&quot;cover-fallback&quot;>Image</div>'); }">
+            <img
+              src="${escapeHtml(item.cover)}"
+              alt=""
+              loading="lazy"
+              onerror="this.style.display='none'; if(!this.parentElement.querySelector('.cover-fallback')) { this.parentElement.insertAdjacentHTML('beforeend', '<div class=&quot;cover-fallback&quot;>${escapeHtml(t.image)}</div>'); }"
+            >
             <div class="play-icon"></div>
             <span class="duration">${escapeHtml(item.duration)}</span>
           </div>
@@ -424,18 +516,26 @@
             <div class="card-title">${escapeHtml(item.title)}</div>
             <div class="card-meta">
               <span class="likes">♥ ${randomLikes()}</span>
-              <button class="download-btn" type="button" data-download-button>Télécharger</button>
+              <button class="download-btn" type="button" data-download-button>
+                ${escapeHtml(t.download)}
+              </button>
             </div>
           </div>
         </article>
       `).join("");
 
       const moreCard = `
-        <article class="card more-card" data-download="more" style="grid-column:1/-1; background:linear-gradient(135deg,#1a1a24,#2a1520); border:1px solid #ff2d55;">
+        <article class="card more-card" data-download="more" style="grid-column:1/-1;background:linear-gradient(135deg,#1a1a24,#2a1520);border:1px solid #ff2d55;">
           <div class="card-body" style="padding:28px 16px;text-align:center;">
-            <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#fff;">+ Voir plus de vidéos gratuites</div>
-            <div style="font-size:13px;color:#9ca3af;margin-bottom:16px;">Téléchargez pour débloquer le catalogue complet</div>
-            <button class="download-btn" type="button" data-download-button style="padding:12px 24px;font-size:14px;border-radius:10px;">Télécharger & Voir plus</button>
+            <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#fff;">
+              ${escapeHtml(t.more_title)}
+            </div>
+            <div style="font-size:13px;color:#9ca3af;margin-bottom:16px;">
+              ${escapeHtml(t.more_desc)}
+            </div>
+            <button class="download-btn" type="button" data-download-button style="padding:12px 24px;font-size:14px;border-radius:10px;">
+              ${escapeHtml(t.more_button)}
+            </button>
           </div>
         </article>
       `;
@@ -462,5 +562,6 @@
 
     render();
   </script>
+
 </body>
 </html>
