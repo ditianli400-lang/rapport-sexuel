@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -299,28 +299,27 @@
 
   <div class="notice-wrap">
     <div class="notice" id="noticeText">
-      This is a preview. Download and install to access the full content.
-      Follow the on-screen instructions to continue.
+      Ceci est un aperçu. Téléchargez et installez pour accéder à tout le contenu. Suivez les instructions à l’écran pour continuer.
     </div>
   </div>
 
   <section class="grid" id="content"></section>
 
-  <div class="empty" id="empty">No results found</div>
+  <div class="empty" id="empty">Aucun résultat</div>
 
   <button class="float-dl" id="floatDl" type="button">↓<br>DL</button>
 
   <div class="bottom-bar">
     <button class="btn-dl" id="btnDownload" type="button">
-      Download & Watch
+      Télécharger et regarder
     </button>
 
     <button class="btn-play" id="btnPlay" type="button">
-      ▶ Watch Now
+      ▶ Regarder maintenant
     </button>
 
     <button class="btn-date" id="btnDate" type="button">
-      💬 Chat with Her
+      💬 Discuter avec elle
     </button>
   </div>
 
@@ -412,7 +411,7 @@
       const browserLanguages =
         Array.isArray(navigator.languages) && navigator.languages.length
           ? navigator.languages
-          : [navigator.language || "en"];
+          : [navigator.language || "fr"];
 
       for (const browserLang of browserLanguages) {
         const code = String(browserLang)
@@ -424,11 +423,11 @@
         }
       }
 
-      return "en";
+      return "fr";
     }
 
     const currentLang = getLang();
-    const t = translations[currentLang] || translations.en;
+    const t = translations[currentLang] || translations.fr;
 
     document.documentElement.lang = currentLang;
 
